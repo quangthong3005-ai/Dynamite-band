@@ -24,8 +24,8 @@ function render() {
     img.style.objectPosition = m.pos || 'center'
     ph.appendChild(img)
     const body = document.createElement('div'); body.className = 'member-body'
-    const h = document.createElement('h3'); h.className = 'font-display text-2xl text-white'; h.textContent = m.name
-    const r = document.createElement('p'); r.className = 'text-sm text-accent tracking-widest uppercase mt-1'; r.textContent = m.role
+    const h = document.createElement('h3'); h.className = 'member-name'; h.textContent = m.name
+    const r = document.createElement('p'); r.className = 'member-role'; r.textContent = m.role
     const more = document.createElement('span'); more.className = 'member-link'; more.textContent = 'About →'
     body.append(h, r, more)
     b.append(ph, body)

@@ -1,6 +1,6 @@
 import { firebaseConfig } from './firebase-config.js'
 
-// "This week" schedule on the home page. Shows come live from Firestore (collection "shows"),
+// Upcoming shows on the home page. Shows come live from Firestore (collection "shows"),
 // so edits made in the admin calendar appear here without reloading.
 const weekEl = document.getElementById('schWeek')
 if (weekEl) {
@@ -20,32 +20,38 @@ if (weekEl) {
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e }
   const when = (s) => { const [h, m] = (s.start || '23:59').split(':').map(Number); const d = parse(s.date); d.setHours(h || 0, m || 0, 0, 0); return d }
 
+  const MAX = 8
   function render() {
     const now = new Date()
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
-    const week = [...Array(7)].map((_, i) => addDays(today, i))
-    rangeEl.textContent = week[0].getDate() + ' ' + MONTHS[week[0].getMonth()] + ' – ' + week[6].getDate() + ' ' + MONTHS[week[6].getMonth()]
+    // upcoming shows (today until +90 days), soonest first; a show stays listed until its day is over
+    const upcoming = shows
+      .filter((s) => addDays(parse(s.date), 1) > now)
+      .sort((a, b) => (a.date + (a.start || '')).localeCompare(b.date + (b.start || '')))
+    rangeEl.textContent = upcoming.length ? upcoming.length + (upcoming.length === 1 ? ' show' : ' shows') + ' in the next 90 days' : ''
     weekEl.innerHTML = ''
-    week.forEach((d, i) => {
-      const k = key(d)
-      const day = el('article', 'sch-day' + (i === 0 ? ' today' : ''))
-      const head = el('header', 'sch-head')
-      head.append(el('span', 'sch-dow', i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : DAYS[d.getDay()]), el('span', 'sch-date', d.getDate()), el('span', 'sch-mon', MONTHS[d.getMonth()]))
-      day.append(head)
-      const list = shows.filter((s) => s.date === k).sort((a, b) => (a.start || '').localeCompare(b.start || ''))
-      if (!list.length) day.append(el('p', 'sch-none', 'No show'))
-      list.forEach((s) => {
-        const e = el(s.link ? 'a' : 'div', 'sch-show' + (i === 0 && when(s) < now && s.start ? ' past' : ''))
-        if (s.link) { e.href = s.link; e.target = '_blank'; e.rel = 'noopener' }
-        e.append(el('strong', 'sch-time', s.start ? s.start + (s.end ? '–' + s.end : '') : 'All day'))
-        e.append(el('span', 'sch-title', s.title))
-        const where = [s.venue, s.city].filter(Boolean).join(', ')
-        if (where) e.append(el('span', 'sch-where', where))
-        if (s.note) e.append(el('span', 'sch-note', s.note))
-        day.append(e)
-      })
-      weekEl.append(day)
+    upcoming.slice(0, MAX).forEach((s) => {
+      const d = parse(s.date)
+      const diff = Math.round((d - today) / 86400000)
+      const e = el(s.link ? 'a' : 'article', 'sch-show' + (diff === 0 && s.start && when(s) < now ? ' past' : ''))
+      if (s.link) { e.href = s.link; e.target = '_blank'; e.rel = 'noopener' }
+      const date = el('div', 'sch-date')
+      date.append(el('b', '', pad(d.getDate())), el('small', '', DAYS[d.getDay()] + ' · ' + MONTHS[d.getMonth()]))
+      const main = el('div', 'sch-main')
+      if (diff <= 1) main.append(el('span', 'sch-tag', diff === 0 ? 'Today' : 'Tomorrow'))
+      main.append(el('span', 'sch-title', s.title))
+      const where = [s.venue, s.city].filter(Boolean).join(', ')
+      if (where) main.append(el('span', 'sch-where', where))
+      if (s.note) main.append(el('span', 'sch-note', s.note))
+      e.append(date, main, el('strong', 'sch-time', s.start ? s.start + (s.end ? '–' + s.end : '') : 'All day'))
+      weekEl.append(e)
     })
+    const none = el('div', 'sch-none')
+    none.append(el('span', '', upcoming.length ? 'Want the band at your event too?' : 'No public shows on the calendar right now. Your date could be next.'))
+    const cta = el('a', 'btn btn-solid btn-small', 'Ask about your date')
+    cta.href = 'booking.html'
+    none.append(cta)
+    weekEl.append(none)
     // next show pill in the hero
     const next = shows.map((s) => ({ s, t: when(s) })).filter((x) => (x.s.start ? x.t >= now : addDays(parse(x.s.date), 1) > now)).sort((a, b) => a.t - b.t)[0]
     if (next && pill) {

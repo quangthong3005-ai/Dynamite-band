@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#18181c">
+  <meta name="theme-color" content="#0b0b0b">
   <title>Contact us | Dynamites Band, live music for events</title>
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -81,32 +81,34 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 
 <body>
-  <header id="site-header" class="fixed top-0 left-0 w-full z-50">
-    <nav class="w-full max-w-6xl mx-auto flex flex-row justify-between items-center px-5 py-4" aria-label="Main">
-      <a href="index.html" class="logo-link" aria-label="Dynamites Band home"><img class="logo-img" src="/images/logo-wordmark.png" alt="Dynamites Band"></a>
-      <ul class="hidden md:flex flex-row items-center gap-8">
-        <li><a class="nav-link" href="index.html#about">About</a></li>
-        <li><a class="nav-link" href="index.html#members">Members</a></li>
+  <header id="site-header">
+    <nav class="wrap nav-bar" aria-label="Main">
+      <a href="index.html" class="logo-link" aria-label="Dynamites Band home"><img class="logo-img" src="/images/logo-wordmark.png" width="1360" height="114" alt="Dynamites Band"></a>
+      <ul class="nav-desk">
+        <li><a class="nav-link" href="index.html#schedule">Shows</a></li>
+        <li><a class="nav-link" href="index.html#events">Events</a></li>
+        <li><a class="nav-link" href="index.html#members">Band</a></li>
         <li><a class="nav-link" href="videos.html">Live</a></li>
         <li><a class="nav-link" href="index.html#gallery">Gallery</a></li>
-        <li><a class="btn btn-ghost btn-small" href="booking.html">Contact us</a></li>
+        <li><a class="btn btn-solid btn-small" href="booking.html">Book the band</a></li>
       </ul>
-      <button id="menuBtn" class="md:hidden text-white p-2" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      <button id="menuBtn" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
       </button>
     </nav>
-    <div id="mobileMenu" class="hidden md:hidden bg-[#18181c]/95 backdrop-blur border-t border-white/10 px-5 py-6">
-      <ul class="flex flex-col gap-5">
-        <li><a class="nav-link" href="index.html#about">About</a></li>
-        <li><a class="nav-link" href="index.html#members">Members</a></li>
+    <div id="mobileMenu" class="mobile-menu hidden">
+      <ul>
+        <li><a class="nav-link" href="index.html#schedule">Shows</a></li>
+        <li><a class="nav-link" href="index.html#events">Events</a></li>
+        <li><a class="nav-link" href="index.html#members">Band</a></li>
         <li><a class="nav-link" href="videos.html">Live</a></li>
         <li><a class="nav-link" href="index.html#gallery">Gallery</a></li>
-        <li><a class="nav-link" href="booking.html">Contact us</a></li>
+        <li><a class="nav-link" href="booking.html" aria-current="page">Book the band</a></li>
       </ul>
     </div>
   </header>
@@ -157,15 +159,15 @@
     <!-- contact ./ -->
   </main>
 
-  <footer class="bg-[#131316] border-t border-white/10 py-12 px-5">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+  <footer class="site-footer">
+    <div class="wrap foot-row">
       <a href="index.html" class="logo-link" aria-label="Dynamites Band home"><img class="logo-img foot" src="/images/logo-stacked.png" alt="Dynamites Band"></a>
-      <ul class="flex flex-wrap justify-center gap-x-8 gap-y-3">
+      <ul class="foot-links">
         <li><a class="nav-link" href="index.html">Home</a></li>
         <li><a class="nav-link" href="videos.html">Live videos</a></li>
-        <li><a class="nav-link" href="booking.html">Contact us</a></li>
+        <li><a class="nav-link" href="booking.html">Book the band</a></li>
       </ul>
-      <p class="text-sm text-stone-600">&copy;2026 Dynamites Band</p>
+      <p class="foot-copy">&copy;2026 Dynamites Band</p>
     </div>
   </footer>
 

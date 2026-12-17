@@ -19,14 +19,22 @@ Trắng, cam, đen. Năng lượng, gai góc hơn bản cũ. Bỏ hẳn tông t�
 - Chi tiết "gai góc": cạnh section cắt chéo (clip-path), băng chữ chạy nghiêng như băng cảnh báo, viền dày 3px, bóng đổ cứng lệch (không blur), chấm halftone, nhãn dán xoay nghiêng, hover giật nhẹ.
 - Tôn trọng `prefers-reduced-motion`: tắt mọi chuyển động.
 
-## Việc đã làm sẵn trên branch (Claude Duet)
-Xem `git log ui-redesign`. Phần trạng thái từng việc ghi ở mục "Danh sách việc" bên dưới: [x] là đã xong, [ ] là phần của bạn.
+## Việc đã làm sẵn trên branch (Claude Duet, chưa build thử vì máy cloud chưa cài package)
+- `src/css/style.css` viết lại thành MỘT theme duy nhất (token trong `@theme` + `:root`). Đã xoá các lớp v2/v3/galaxy/ombre. Giữ style cho admin, chat, popup thành viên, lịch admin.
+- `index.html` dựng lại: header đen + nút "Book the band", hero chữ to + ảnh sân khấu tông cam, băng chữ chạy chéo, lịch diễn dạng danh sách, About, mục mới "Events" (4 loại sự kiện), thành viên, video, gallery, khối liên hệ màu cam, footer.
+- `videos.html`, `booking.html`: đã thay header/footer giống trang chủ và font mới; phần thân vẫn dùng class Tailwind cũ, CSS đã phủ lại màu.
+- `admin.html`: chỉ đổi font; màu theo token mới.
+- `src/scripts/schedule.js`: đổi từ lưới 7 ngày sang danh sách show sắp tới (tối đa 8 show trong 90 ngày, có nhãn Today/Tomorrow và nút "Ask about your date"). Logic Firestore giữ nguyên.
+- `src/scripts/members.js`: đổi class tên/vai trò sang `member-name`, `member-role`.
+- Bản xem trước (dữ liệu mẫu): https://claude.ai/artifact/7STNVLtB5jdH3YrprGyNTQ
+
+Lưu ý khi sửa CSS: style của site nằm ngoài layer nên sẽ thắng utility Tailwind. Đừng đặt `display` lên phần tử có class `hidden` của Tailwind; dùng class riêng + media query như `.nav-desk`, `.menu-btn`.
 
 ## Danh sách việc
-1. [ ] `npm ci` rồi `npm run build`. Sửa mọi lỗi build. Build phải xanh trước khi làm tiếp.
+1. [ ] `npm ci` rồi `npm run build` (CSS và trang chủ chưa được build thử lần nào). Sửa mọi lỗi build. Build phải xanh trước khi làm tiếp.
 2. [ ] `npm run dev`, mở trang chủ ở 390px, 768px, 1440px. Đối chiếu mockup. Sửa chỗ vỡ layout, chữ tràn, nút nhỏ hơn 44px.
 3. [ ] Kiểm tra trang chủ với dữ liệu Firestore thật: lịch diễn (danh sách show sắp tới), thành viên, video nổi bật, ảnh thêm từ admin, chữ sửa từ admin (`data-text`).
-4. [ ] `videos.html` và `booking.html`: dùng cùng header, footer, màu và font mới như trang chủ. Thay link Google Fonts cũ (Cormorant/Inter) bằng Archivo + Be Vietnam Pro.
+4. [ ] `videos.html` và `booking.html`: header, footer, font đã thay [x]. Còn lại: dựng lại phần thân theo style trang chủ (class `sec`, `sec-ink`, `sec-paper`, `disp`, `sec-title`), bỏ dần class Tailwind cũ như `text-stone-400`, `section-heading`, `italic`.
 5. [ ] `admin.html`: chỉ cần đọc được, không vỡ (màu mới, chữ đủ tương phản). Không đổi logic.
 6. [ ] Hộp liên hệ (`contactbox.js`), chat (`chat.js`), popup thành viên (`members.js`): kiểm tra hiển thị trên nền mới.
 7. [ ] Kiểm tra tương phản chữ (WCAG AA), focus bàn phím thấy rõ, `prefers-reduced-motion`.
