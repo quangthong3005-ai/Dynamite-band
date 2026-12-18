@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#18181c">
+  <meta name="theme-color" content="#0b0b0b">
   <title>Dynamites Band | Live band for weddings, events &amp; shows</title>
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -111,34 +111,34 @@
   <link rel="preload" as="image" href="/images/brand/stage.jpg" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 
-<body>
-  <header id="site-header" class="fixed top-0 left-0 w-full z-50">
-    <nav class="w-full max-w-6xl mx-auto flex flex-row justify-between items-center px-5 py-4" aria-label="Main">
+<body class="theme-flyer">
+  <header id="site-header">
+    <nav class="wrap nav-bar" aria-label="Main">
       <a href="index.html" class="logo-link" aria-label="Dynamites Band home"><img class="logo-img" src="/images/logo-wordmark.png" width="1360" height="114" alt="Dynamites Band"></a>
-      <ul class="hidden md:flex flex-row items-center gap-8">
-        <li><a class="nav-link" href="#schedule">Schedule</a></li>
-        <li><a class="nav-link" href="#about">About</a></li>
-        <li><a class="nav-link" href="#members">Members</a></li>
+      <ul class="nav-desk">
+        <li><a class="nav-link" href="#schedule">Shows</a></li>
+        <li><a class="nav-link" href="#events">Events</a></li>
+        <li><a class="nav-link" href="#members">Band</a></li>
         <li><a class="nav-link" href="videos.html">Live</a></li>
         <li><a class="nav-link" href="#gallery">Gallery</a></li>
-        <li><a class="btn btn-ghost btn-small" href="booking.html">Contact us</a></li>
+        <li><a class="btn btn-solid btn-small" href="booking.html">Book the band</a></li>
       </ul>
-      <button id="menuBtn" class="md:hidden text-white p-2" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      <button id="menuBtn" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
       </button>
     </nav>
-    <div id="mobileMenu" class="hidden md:hidden bg-[#18181c]/95 backdrop-blur border-t border-white/10 px-5 py-6">
-      <ul class="flex flex-col gap-5">
-        <li><a class="nav-link" href="#schedule">Schedule</a></li>
-        <li><a class="nav-link" href="#about">About</a></li>
-        <li><a class="nav-link" href="#members">Members</a></li>
+    <div id="mobileMenu" class="mobile-menu hidden">
+      <ul>
+        <li><a class="nav-link" href="#schedule">Shows</a></li>
+        <li><a class="nav-link" href="#events">Events</a></li>
+        <li><a class="nav-link" href="#members">Band</a></li>
         <li><a class="nav-link" href="videos.html">Live</a></li>
         <li><a class="nav-link" href="#gallery">Gallery</a></li>
-        <li><a class="nav-link" href="booking.html">Contact us</a></li>
+        <li><a class="nav-link" href="booking.html">Book the band</a></li>
       </ul>
     </div>
   </header>
@@ -146,108 +146,126 @@
   <main id="top">
     <!-- hero -->
     <section class="hero" aria-label="Introduction">
-      <img class="hero-img" src="/images/brand/stage.jpg" width="900" height="1215" alt="The band on stage in front of a giant LED screen showing its logo" fetchpriority="high" />
-      <div class="w-full max-w-6xl mx-auto px-5 pb-20 pt-40">
-        <p class="eyebrow mb-6 reveal">Live band &middot; Shows &middot; Events</p>
-        <h1 class="font-display font-medium text-white leading-[.92] text-[clamp(3.4rem,12vw,10rem)] reveal d1">
-          Dynamites <span class="italic text-accent">Band</span>
-        </h1>
-        <p class="mt-8 max-w-xl text-lg md:text-xl font-light text-stone-300 leading-relaxed reveal d2">
-          <span data-text="heroTagline">Loud, tight and made for the stage. We turn every room into a night people remember.</span>
-        </p>
-        <div class="mt-10 flex flex-wrap gap-4 reveal d2">
-          <a href="videos.html" class="btn btn-solid">Watch live</a>
-          <a href="booking.html" class="btn btn-ghost">Contact us</a>
+      <div class="hero-photo"><img src="/images/brand/stage.jpg" width="900" height="1215" alt="The band on stage in front of a giant LED screen showing its logo" fetchpriority="high" /></div>
+      <div class="wrap hero-inner">
+        <div class="hero-kicker reveal"><span class="sticker">Live band</span><p>Weddings &middot; Parties &middot; Corporate &middot; Festivals</p></div>
+        <h1 class="hero-title reveal d1">Dynamites <span class="outline">Band</span></h1>
+        <p class="hero-tagline reveal d2"><span data-text="heroTagline">Loud, tight and made for the stage. We turn every room into a night people remember.</span></p>
+        <div class="hero-ctas reveal d2">
+          <a href="booking.html" class="btn btn-solid">Book the band</a>
+          <a href="videos.html" class="btn btn-ghost">Watch live</a>
         </div>
-        <a id="nextShow" href="#schedule" class="next-pill reveal d2" hidden></a>
+        <a id="nextShow" href="#schedule" class="next-pill" hidden></a>
       </div>
-      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:block" aria-hidden="true"><div class="scroll-hint"></div></div>
     </section>
     <!-- hero ./ -->
 
-    <!-- marquee -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Live shows</span><span class="dot">&#9679;</span><span>Private events</span><span class="dot">&#9679;</span><span>Festivals</span><span class="dot">&#9679;</span><span>Collaborations</span><span class="dot">&#9679;</span><span>Booking open</span><span class="dot">&#9679;</span>
-        <span>Live shows</span><span class="dot">&#9679;</span><span>Private events</span><span class="dot">&#9679;</span><span>Festivals</span><span class="dot">&#9679;</span><span>Collaborations</span><span class="dot">&#9679;</span><span>Booking open</span><span class="dot">&#9679;</span>
-      </div>
+    <!-- hazard tape -->
+    <div class="tape-zone" aria-hidden="true">
+      <div class="tape tape-b"><div class="marquee-track">
+        <span>Booking open</span><span class="dot">&#10005;</span><span>Live, loud, tight</span><span class="dot">&#10005;</span><span>Booking open</span><span class="dot">&#10005;</span><span>Live, loud, tight</span><span class="dot">&#10005;</span>
+        <span>Booking open</span><span class="dot">&#10005;</span><span>Live, loud, tight</span><span class="dot">&#10005;</span><span>Booking open</span><span class="dot">&#10005;</span><span>Live, loud, tight</span><span class="dot">&#10005;</span>
+      </div></div>
+      <div class="tape tape-a"><div class="marquee-track">
+        <span>Weddings</span><span class="dot">&#10005;</span><span>Private parties</span><span class="dot">&#10005;</span><span>Corporate nights</span><span class="dot">&#10005;</span><span>Bars &amp; clubs</span><span class="dot">&#10005;</span><span>Festivals</span><span class="dot">&#10005;</span>
+        <span>Weddings</span><span class="dot">&#10005;</span><span>Private parties</span><span class="dot">&#10005;</span><span>Corporate nights</span><span class="dot">&#10005;</span><span>Bars &amp; clubs</span><span class="dot">&#10005;</span><span>Festivals</span><span class="dot">&#10005;</span>
+      </div></div>
     </div>
-    <!-- marquee ./ -->
 
     <!-- schedule -->
-    <section id="schedule" class="py-20 lg:py-28 px-5" aria-label="Performance schedule">
-      <div class="max-w-6xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10 reveal">
+    <section id="schedule" class="sec sec-paper on-light" aria-label="Upcoming shows">
+      <div class="wrap">
+        <div class="sec-head reveal">
           <div>
-            <p class="eyebrow mb-3">Schedule</p>
-            <h2 class="section-heading text-5xl lg:text-6xl text-white">Catch us <span class="italic text-accent">this week</span></h2>
+            <p class="eyebrow">Schedule</p>
+            <h2 class="disp sec-title">Upcoming <span class="italic">shows</span></h2>
           </div>
           <div class="sch-meta"><span id="schLive" class="sch-live"><i></i>Live schedule</span><span id="schRange"></span></div>
         </div>
-        <div id="schWeek" class="sch-week" aria-live="polite"></div>
-        <p class="mt-8 text-center text-stone-400">Want the band at your event? <a class="text-accent underline underline-offset-4" href="booking.html">Contact us</a></p>
+        <div id="schWeek" class="sch-list" aria-live="polite"></div>
       </div>
     </section>
     <!-- schedule ./ -->
 
-
     <!-- about -->
-    <section id="about" class="sec-light py-24 lg:py-36 px-5">
+    <section id="about" class="sec sec-ink cut-top" style="overflow: hidden;">
       <img class="wm wm-about" src="/images/logo-symbol.png" alt="" aria-hidden="true" loading="lazy" />
-      <div class="max-w-4xl mx-auto text-center">
-        <p class="eyebrow mb-4 reveal">About the band</p>
-        <h2 class="section-heading text-5xl lg:text-7xl text-white mb-10 reveal d1">Built to <span class="italic text-accent">explode</span> on stage.</h2>
-        <!-- TODO: replace with the real band story, genre and history -->
-        <p class="text-lg lg:text-xl font-light text-stone-300 leading-relaxed mb-5 reveal d2" data-text="aboutP1">
-          Dynamites Band is a group of musicians who love playing live. We bring energy, feeling and a lot of listening to every song, from small rooms to big stages.
-        </p>
-        <p class="text-stone-400 leading-relaxed reveal d2" data-text="aboutP2">
-          Tell us about your event and we will shape the set to fit it.
-        </p>
-        <p class="text-stone-400 leading-relaxed mt-5 reveal d2">
-          We play weddings, private parties, festivals, corporate events and concerts. <a class="text-accent underline underline-offset-4" href="videos.html">Watch us live</a> or <a class="text-accent underline underline-offset-4" href="booking.html">contact us</a> for your date.
-        </p>
+      <div class="wrap about-grid">
+        <div>
+          <p class="eyebrow reveal">About the band</p>
+          <h2 class="disp about-quote reveal d1">Built to <span class="italic">explode</span> on stage.</h2>
+        </div>
+        <div class="about-copy reveal d2">
+          <!-- TODO: replace with the real band story, genre and history -->
+          <p data-text="aboutP1">Dynamites Band is a group of musicians who love playing live. We bring energy, feeling and a lot of listening to every song, from small rooms to big stages.</p>
+          <p class="muted" data-text="aboutP2">Tell us about your event and we will shape the set to fit it.</p>
+          <p class="muted"><a class="u-link" href="videos.html">Watch us live</a> or <a class="u-link" href="booking.html">contact us</a> for your date.</p>
+        </div>
       </div>
     </section>
     <!-- about ./ -->
 
-    <!-- members -->
-    <section id="members" class="py-24 lg:py-32 px-5 bg-[#1e1e23] border-y border-white/5">
-      <div class="max-w-6xl mx-auto">
-        <div class="text-center mb-14 reveal">
-          <p class="eyebrow mb-4">The line-up</p>
-          <h2 class="section-heading text-5xl lg:text-7xl text-white">Meet the <span class="italic text-accent">band</span></h2>
-          <p class="mt-4 text-stone-500 text-sm" data-text="membersHint">Tap a member to learn more about them.</p>
+    <!-- events -->
+    <section id="events" class="sec sec-paper on-light">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <p class="eyebrow">What we play</p>
+            <h2 class="disp sec-title">Your night, <span class="italic">our noise</span></h2>
+          </div>
+          <p class="sec-lede">We shape the set to the room: first dance to last song, background sets to full party mode.</p>
         </div>
-        <div id="memberGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-5"></div>
+        <div class="events-grid">
+          <article class="ev-card reveal"><div class="ev-num">01</div><h3>Weddings</h3><p>Ceremony, dinner and a dance floor that stays full until the end.</p></article>
+          <article class="ev-card reveal d1"><div class="ev-num">02</div><h3>Private parties</h3><p>Birthdays and celebrations, with songs your guests know and sing.</p></article>
+          <article class="ev-card reveal d2"><div class="ev-num">03</div><h3>Corporate nights</h3><p>Gala dinners, year-end parties and launches, on time and on brief.</p></article>
+          <article class="ev-card reveal d2"><div class="ev-num">04</div><h3>Bars &amp; festivals</h3><p>Funk, rock and pop covers, loud and tight from the first beat.</p></article>
+        </div>
+      </div>
+    </section>
+    <!-- events ./ -->
+
+    <!-- members -->
+    <section id="members" class="sec sec-ink cut-top">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <p class="eyebrow">The line-up</p>
+            <h2 class="disp sec-title">Meet the <span class="italic">band</span></h2>
+          </div>
+          <p class="sec-lede" data-text="membersHint">Tap a member to learn more about them.</p>
+        </div>
+        <div id="memberGrid" class="member-grid"></div>
       </div>
     </section>
     <!-- members ./ -->
 
     <!-- live -->
-    <section id="music" class="sec-light py-24 lg:py-36 px-5">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-14 reveal">
-          <p class="eyebrow mb-4">Live performance</p>
-          <h2 class="section-heading text-5xl lg:text-7xl text-white">Hear us <span class="italic text-accent">live</span></h2>
+    <section id="music" class="sec sec-paper on-light">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <p class="eyebrow">Live performance</p>
+            <h2 class="disp sec-title">Hear us <span class="italic">live</span></h2>
+          </div>
+          <a class="btn btn-ghost" href="videos.html">All live videos &rarr;</a>
         </div>
-        <div id="featuredVideo" class="reveal d1">
-          <div class="card p-12 text-center"><p class="font-display text-2xl text-white mb-2">Live video coming soon.</p><p class="text-stone-400">Add a YouTube ID in src/scripts/config.js.</p></div>
+        <div id="featuredVideo" class="video-frame reveal d1">
+          <div class="video-empty"><p class="disp" style="font-size: 2rem;">Live video coming soon.</p></div>
         </div>
-        <div class="text-center mt-10 reveal d2"><a class="btn btn-ghost" href="videos.html">See more live videos &rarr;</a></div>
       </div>
     </section>
     <!-- live ./ -->
 
-<!-- gallery -->
-    <section id="gallery" class="py-24 lg:py-32 px-5 bg-[#1e1e23] border-y border-white/5">
-      <div class="max-w-6xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-14 reveal">
+    <!-- gallery -->
+    <section id="gallery" class="sec sec-ink cut-top">
+      <div class="wrap">
+        <div class="sec-head reveal">
           <div>
-            <p class="eyebrow mb-4">Gallery</p>
-            <h2 class="section-heading text-5xl lg:text-7xl text-white">On stage <span class="italic text-accent">&amp; beyond</span></h2>
+            <p class="eyebrow">Gallery</p>
+            <h2 class="disp sec-title">On stage <span class="italic">&amp; beyond</span></h2>
           </div>
-          <p class="text-stone-500 text-sm">Tap a photo to view it larger.</p>
+          <p class="sec-lede">Tap a photo to view it larger.</p>
         </div>
         <div class="gallery-grid">
           <div class="g-stage reveal">
@@ -276,51 +294,52 @@
             </button>
           </div>
         </div>
-        <div id="morePhotos" class="photo-grid mt-4" hidden></div>
+        <div id="morePhotos" class="photo-grid" style="margin-top: 12px;" hidden></div>
       </div>
     </section>
     <!-- gallery ./ -->
 
     <!-- contact -->
-    <section id="contact" class="sec-light contact-glow py-24 lg:py-32 px-5 border-t border-white/5">
-      <div class="max-w-3xl mx-auto text-center">
-        <p class="eyebrow mb-5 reveal">Contact us</p>
-        <h2 class="section-heading text-5xl lg:text-7xl text-white mb-8 reveal d1">Your event, <span class="italic text-accent">our stage.</span></h2>
-        <p class="text-lg text-stone-400 font-light mb-10 reveal d2">Weddings, parties, festivals, corporate nights. Tell us about your date and we will reply.</p>
-        <a class="btn btn-solid reveal d2" href="booking.html">Contact us &rarr;</a>
-        <p class="mt-8 text-stone-400 reveal d2">or reach us on
-          <a class="text-accent underline underline-offset-4" data-contact="zalo">Zalo</a>,
-          <a class="text-accent underline underline-offset-4" data-contact="whatsapp">WhatsApp</a>,
-          <a class="text-accent underline underline-offset-4" data-contact="email">Email</a>
-          <button class="ml-2 text-accent text-sm underline" type="button" data-copy-email>Copy email</button></p>
-        <p data-copy-msg class="h-6 mt-2 text-sm text-accent" aria-live="polite"></p>
+    <section id="contact" class="sec sec-orange contact-block cut-top">
+      <div class="wrap">
+        <p class="eyebrow ink reveal" style="color: var(--ink);">Contact us</p>
+        <h2 class="disp contact-title reveal d1">Your event. <span class="outline">Our stage.</span></h2>
+        <p class="reveal d2">Weddings, parties, festivals, corporate nights. Tell us your date and we will reply.</p>
+        <div class="contact-btns reveal d2">
+          <a class="btn btn-ink" href="booking.html">Book the band &rarr;</a>
+          <a class="btn btn-ghost" data-contact="zalo">Zalo</a>
+          <a class="btn btn-ghost" data-contact="whatsapp">WhatsApp</a>
+          <a class="btn btn-ghost" data-contact="email">Email</a>
+        </div>
+        <p class="contact-alt reveal d2">Prefer to write it yourself? <button type="button" data-copy-email>Copy our email</button></p>
+        <p data-copy-msg class="copy-msg" aria-live="polite"></p>
       </div>
     </section>
     <!-- contact ./ -->
   </main>
 
-  <footer class="bg-[#131316] border-t border-white/10 py-12 px-5">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+  <footer class="site-footer">
+    <div class="wrap foot-row">
       <a href="index.html" class="logo-link" aria-label="Dynamites Band home"><img class="logo-img foot" src="/images/logo-stacked.png" alt="Dynamites Band"></a>
-      <ul class="flex flex-wrap justify-center gap-x-8 gap-y-3">
+      <ul class="foot-links">
         <li><a class="nav-link" href="index.html">Home</a></li>
         <li><a class="nav-link" href="videos.html">Live videos</a></li>
-        <li><a class="nav-link" href="booking.html">Contact us</a></li>
+        <li><a class="nav-link" href="booking.html">Book the band</a></li>
       </ul>
-      <p class="text-sm text-stone-600">&copy;2026 Dynamites Band</p>
+      <p class="foot-copy">&copy;2026 Dynamites Band</p>
     </div>
   </footer>
 
   <!-- lightbox -->
   <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <button class="lb-btn" style="top: 1.25rem; right: 1.25rem;" id="lbClose" aria-label="Close">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18" /></svg>
     </button>
     <button class="lb-btn" style="left: 1.25rem; top: 50%; transform: translateY(-50%);" id="lbPrev" aria-label="Previous photo">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M15 5l-7 7 7 7" /></svg>
     </button>
     <button class="lb-btn" style="right: 1.25rem; top: 50%; transform: translateY(-50%);" id="lbNext" aria-label="Next photo">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7" /></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M9 5l7 7-7 7" /></svg>
     </button>
     <img id="lbImg" src="" alt="" />
   </div>
