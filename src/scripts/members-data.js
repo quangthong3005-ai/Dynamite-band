@@ -6,7 +6,7 @@ export const DEFAULT_MEMBERS = [
     portfolio: '' },
   { id: 'quang-thong', name: 'Quang Thong', role: 'Keyboards', photo: 'images/members/quang-thong.jpg', pos: 'center',
     bio: 'Keyboards and sound color. Quang Thong fills out the band’s harmony, builds atmosphere under the vocals and also works on music and audio projects of his own.',
-    portfolio: 'https://quangthong3005-ai.github.io/musician.html' },
+    portfolio: 'https://quangthong3005-ai.github.io/quangthong-music/' },
   { id: 'trung-hieu', name: 'Trung Hieu', role: 'Leader · Guitar', photo: 'images/members/trung-hieu.jpg', pos: 'center',
     bio: 'Band leader and guitarist. Trung Hieu keeps rehearsals, set lists and the live sound together, and drives the groove on guitar.',
     portfolio: '' },
