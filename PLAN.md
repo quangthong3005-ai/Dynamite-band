@@ -28,13 +28,15 @@ Trắng, cam, đen. Năng lượng, gai góc hơn bản cũ. Bỏ hẳn tông t�
 - `src/scripts/members.js`: đổi class tên/vai trò sang `member-name`, `member-role`.
 - Bản xem trước (dữ liệu mẫu): https://claude.ai/artifact/7STNVLtB5jdH3YrprGyNTQ
 
+- 18/12: Adam chọn hướng C "Flyer photocopy" (giấy xé, băng dính cam, ảnh thành viên kiểu polaroid, ảnh đen trắng tương phản mạnh). Lớp này nằm ở cuối `style.css`, bật bằng `<body class="theme-flyer">` trên cả 4 trang. Xem 4 phương án: https://claude.ai/artifact/JgYY4YNoNVhUh68EH88gbP (chọn C).
+
 Lưu ý khi sửa CSS: style của site nằm ngoài layer nên sẽ thắng utility Tailwind. Đừng đặt `display` lên phần tử có class `hidden` của Tailwind; dùng class riêng + media query như `.nav-desk`, `.menu-btn`.
 
 ## Danh sách việc
 1. [ ] `npm ci` rồi `npm run build` (CSS và trang chủ chưa được build thử lần nào). Sửa mọi lỗi build. Build phải xanh trước khi làm tiếp.
 2. [ ] `npm run dev`, mở trang chủ ở 390px, 768px, 1440px. Đối chiếu mockup. Sửa chỗ vỡ layout, chữ tràn, nút nhỏ hơn 44px.
 3. [ ] Kiểm tra trang chủ với dữ liệu Firestore thật: lịch diễn (danh sách show sắp tới), thành viên, video nổi bật, ảnh thêm từ admin, chữ sửa từ admin (`data-text`).
-4. [ ] `videos.html` và `booking.html`: header, footer, font đã thay [x]. Còn lại: dựng lại phần thân theo style trang chủ (class `sec`, `sec-ink`, `sec-paper`, `disp`, `sec-title`), bỏ dần class Tailwind cũ như `text-stone-400`, `section-heading`, `italic`.
+4. [ ] `videos.html` và `booking.html`: header, footer, font đã thay [x]. Phần thân cũng phải theo phong cách flyer (nền giấy, mép xé `cut-top`, nhãn cam). Còn lại: dựng lại phần thân theo style trang chủ (class `sec`, `sec-ink`, `sec-paper`, `disp`, `sec-title`), bỏ dần class Tailwind cũ như `text-stone-400`, `section-heading`, `italic`.
 5. [ ] `admin.html`: chỉ cần đọc được, không vỡ (màu mới, chữ đủ tương phản). Không đổi logic.
 6. [ ] Hộp liên hệ (`contactbox.js`), chat (`chat.js`), popup thành viên (`members.js`): kiểm tra hiển thị trên nền mới.
 7. [ ] Kiểm tra tương phản chữ (WCAG AA), focus bàn phím thấy rõ, `prefers-reduced-motion`.
