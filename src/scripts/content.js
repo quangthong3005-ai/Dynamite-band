@@ -31,7 +31,13 @@ export async function getMembers() {
   const merged = DEFAULT_MEMBERS.map((m, i) => ({ ...m, order: (i + 1) * 10, ...clean(overrides[m.id]) }))
   const ids = new Set(DEFAULT_MEMBERS.map((m) => m.id))
   for (const [id, o] of Object.entries(overrides)) if (!ids.has(id)) extra.push({ id, pos: 'center', portfolio: '', bio: '', ...clean(o) })
-  return [...merged, ...extra].filter((m) => !m.hidden && m.name).sort((a, b) => (a.order ?? 100) - (b.order ?? 100))
+  return [...merged, ...extra].map(retireLinks).filter((m) => !m.hidden && m.name).sort((a, b) => (a.order ?? 100) - (b.order ?? 100))
+}
+// Old portfolio pages that moved. A saved link that still points to one is sent to the new page.
+const MOVED = { 'https://quangthong3005-ai.github.io/musician.html': 'https://quangthong3005-ai.github.io/quangthong-music/' }
+function retireLinks(m) {
+  const k = (m.portfolio || '').trim().replace(/\/$/, '')
+  return MOVED[k] ? { ...m, portfolio: MOVED[k] } : m
 }
 function clean(o) { return o ? Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== '' || v === '')) : {} }
 
