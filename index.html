@@ -109,6 +109,7 @@
   </script>
 
   <link rel="preload" as="image" href="/images/brand/stage.jpg" fetchpriority="high">
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -182,7 +183,7 @@
           </div>
           <div class="sch-meta"><span id="schLive" class="sch-live"><i></i>Live schedule</span><span>Next 7 days</span></div>
         </div>
-        <div id="schWeek" class="sch-list" aria-live="polite"></div>
+        <div id="schWeek" class="sch-list" aria-live="polite"><div class="sch-loading">Loading the schedule…</div></div>
       </div>
     </section>
     <!-- schedule ./ -->
