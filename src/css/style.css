@@ -473,7 +473,6 @@ body.theme-flyer::after { opacity: .2; }
 @media (prefers-reduced-motion: reduce) { .theme-flyer .video-frame, .theme-flyer .eyebrow { transform: none; } }
 
 /* ---------- admin page in the flyer look ---------- */
-.admin-page { background: var(--ink); }
 .admin-page > header { background: var(--ink); border-bottom: 3px solid var(--orange) !important; position: sticky; top: 0; z-index: 30; }
 .admin-page > header .logo-img { height: 24px; }
 .admin-page > header .logo-link span { font-family: var(--font-display); font-stretch: 125%; font-weight: 900; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink) !important; background: var(--orange); padding: .25rem .5rem; transform: rotate(-3deg); }
@@ -483,10 +482,10 @@ body.theme-flyer::after { opacity: .2; }
 .admin-page .text-stone-500 { color: var(--grey-dark) !important; }
 .admin-page .card { background: var(--ink-2); border: 3px solid var(--white); box-shadow: 8px 8px 0 var(--orange); }
 .admin-page #loginBox { transform: rotate(-.6deg); }
-.admin-page .admin-tabs { gap: .4rem; padding-bottom: .8rem; margin-bottom: 1.4rem; border-bottom: 2px dashed rgba(255, 255, 255, .22); }
-.admin-page .admin-tab { border-width: 2px; border-color: rgba(255, 255, 255, .35); color: #ebe8e3; }
-.admin-page .admin-tab.active { background: var(--orange); border-color: var(--orange); color: var(--ink); transform: rotate(-2deg); box-shadow: 3px 3px 0 var(--white); }
-.admin-page .admin-tab:hover:not(.active) { background: var(--white); border-color: var(--white); color: var(--ink); }
+.admin-page .admin-tabs { gap: .4rem; padding-bottom: .8rem; margin-bottom: 1.4rem; border-bottom: 2px dashed rgba(11, 11, 11, .35); }
+.admin-page .admin-tab { border-width: 2px; border-color: var(--ink); color: var(--ink); background: transparent; }
+.admin-page .admin-tab.active { background: var(--orange); border-color: var(--ink); color: var(--ink); transform: rotate(-2deg); box-shadow: 3px 3px 0 var(--ink); }
+.admin-page .admin-tab:hover:not(.active) { background: var(--ink); border-color: var(--ink); color: #fff; }
 .admin-page .admin-input { border-radius: 0; border-color: rgba(255, 255, 255, .45); background: var(--ink); }
 .admin-page .admin-input:focus, .admin-page .admin-input:focus-visible { border-color: var(--orange); box-shadow: 3px 3px 0 var(--orange); }
 .admin-page :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
