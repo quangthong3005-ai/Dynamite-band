@@ -4,7 +4,6 @@ import { firebaseConfig } from './firebase-config.js'
 // so edits made in the admin calendar appear here without reloading.
 const weekEl = document.getElementById('schWeek')
 if (weekEl) {
-  const rangeEl = document.getElementById('schRange')
   const liveEl = document.getElementById('schLive')
   const pill = document.getElementById('nextShow')
   const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -20,15 +19,16 @@ if (weekEl) {
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e }
   const when = (s) => { const [h, m] = (s.start || '23:59').split(':').map(Number); const d = parse(s.date); d.setHours(h || 0, m || 0, 0, 0); return d }
 
+  // only the next 7 days (today + 6) are shown; a weekly show appears once its date is inside this window
+  const WINDOW_DAYS = 7
   const MAX = 8
   function render() {
     const now = new Date()
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
-    // upcoming shows (today until +90 days), soonest first; a show stays listed until its day is over
+    // upcoming shows in the next 7 days, soonest first; a show stays listed until its day is over
     const upcoming = shows
-      .filter((s) => addDays(parse(s.date), 1) > now)
+      .filter((s) => addDays(parse(s.date), 1) > now && parse(s.date) < addDays(today, WINDOW_DAYS))
       .sort((a, b) => (a.date + (a.start || '')).localeCompare(b.date + (b.start || '')))
-    rangeEl.textContent = upcoming.length ? upcoming.length + (upcoming.length === 1 ? ' show' : ' shows') + ' in the next 90 days' : ''
     weekEl.innerHTML = ''
     upcoming.slice(0, MAX).forEach((s) => {
       const d = parse(s.date)
@@ -47,13 +47,13 @@ if (weekEl) {
       weekEl.append(e)
     })
     const none = el('div', 'sch-none')
-    none.append(el('span', '', upcoming.length ? 'Want the band at your event too?' : 'No public shows on the calendar right now. Your date could be next.'))
+    none.append(el('span', '', upcoming.length ? 'Want the band at your event too?' : 'No public shows in the next 7 days. Your date could be next.'))
     const cta = el('a', 'btn btn-solid btn-small', 'Ask about your date')
     cta.href = 'booking.html'
     none.append(cta)
     weekEl.append(none)
     // next show pill in the hero
-    const next = shows.map((s) => ({ s, t: when(s) })).filter((x) => (x.s.start ? x.t >= now : addDays(parse(x.s.date), 1) > now)).sort((a, b) => a.t - b.t)[0]
+    const next = shows.filter((s) => parse(s.date) < addDays(today, WINDOW_DAYS)).map((s) => ({ s, t: when(s) })).filter((x) => (x.s.start ? x.t >= now : addDays(parse(x.s.date), 1) > now)).sort((a, b) => a.t - b.t)[0]
     if (next && pill) {
       const d = parse(next.s.date)
       const diff = Math.round((d - today) / 86400000)
@@ -73,7 +73,7 @@ if (weekEl) {
     if (!firebaseConfig.apiKey) return
     try {
       const [{ db }, f] = await Promise.all([import('./firebase.js'), import('firebase/firestore')])
-      const q = f.query(f.collection(db, 'shows'), f.where('date', '>=', from), f.where('date', '<=', key(addDays(now, 90))))
+      const q = f.query(f.collection(db, 'shows'), f.where('date', '>=', from), f.where('date', '<=', key(addDays(now, WINDOW_DAYS - 1))))
       unsub = f.onSnapshot(q, (snap) => {
         shows = snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((s) => s.scope !== 'qt')
         liveEl.classList.add('on')
