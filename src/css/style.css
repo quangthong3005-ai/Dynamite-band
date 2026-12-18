@@ -471,3 +471,68 @@ body.theme-flyer::after { opacity: .2; }
 .theme-flyer .contact-block::before { opacity: .85; }
 
 @media (prefers-reduced-motion: reduce) { .theme-flyer .video-frame, .theme-flyer .eyebrow { transform: none; } }
+
+/* ---------- admin page in the flyer look ---------- */
+.admin-page { background: var(--ink); }
+.admin-page > header { background: var(--ink); border-bottom: 3px solid var(--orange) !important; position: sticky; top: 0; z-index: 30; }
+.admin-page > header .logo-img { height: 24px; }
+.admin-page > header .logo-link span { font-family: var(--font-display); font-stretch: 125%; font-weight: 900; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink) !important; background: var(--orange); padding: .25rem .5rem; transform: rotate(-3deg); }
+.admin-page main h1.font-display, .admin-page main h2.font-display, .admin-page main h3.font-display, .admin-page #loginBox p.font-display { font-weight: 900; font-stretch: 75%; text-transform: uppercase; letter-spacing: -.01em; line-height: .95; }
+.admin-page main h2.font-display { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.admin-page main h2.font-display::after { content: ''; display: block; width: 3.2rem; height: 6px; background: var(--orange); margin-top: .45rem; transform: rotate(-2deg); }
+.admin-page .text-stone-500 { color: var(--grey-dark) !important; }
+.admin-page .card { background: var(--ink-2); border: 3px solid var(--white); box-shadow: 8px 8px 0 var(--orange); }
+.admin-page #loginBox { transform: rotate(-.6deg); }
+.admin-page .admin-tabs { gap: .4rem; padding-bottom: .8rem; margin-bottom: 1.4rem; border-bottom: 2px dashed rgba(255, 255, 255, .22); }
+.admin-page .admin-tab { border-width: 2px; border-color: rgba(255, 255, 255, .35); color: #ebe8e3; }
+.admin-page .admin-tab.active { background: var(--orange); border-color: var(--orange); color: var(--ink); transform: rotate(-2deg); box-shadow: 3px 3px 0 var(--white); }
+.admin-page .admin-tab:hover:not(.active) { background: var(--white); border-color: var(--white); color: var(--ink); }
+.admin-page .admin-input { border-radius: 0; border-color: rgba(255, 255, 255, .45); background: var(--ink); }
+.admin-page .admin-input:focus, .admin-page .admin-input:focus-visible { border-color: var(--orange); box-shadow: 3px 3px 0 var(--orange); }
+.admin-page :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.admin-page .admin-chat { border-bottom: 1px dashed rgba(255, 255, 255, .18); }
+.admin-page .admin-chat.active, .admin-page .admin-chat:hover { background: #222; box-shadow: inset 6px 0 0 var(--orange); }
+.admin-page .admin-room h1 { border-bottom: 3px solid var(--white) !important; }
+.admin-page .photo-admin > *, .admin-page .video-admin-card, .admin-page .member-admin-card { border: 2px solid rgba(255, 255, 255, .3); background: var(--ink); padding: .6rem; }
+.admin-page .member-admin-card { padding: 1rem; }
+.admin-page .photo-admin img, .admin-page .video-admin-card img, .admin-page .member-admin-card img { border: 4px solid #fff; }
+
+/* calendar */
+.admin-page .cal-title { font-weight: 900; font-stretch: 75%; text-transform: uppercase; font-size: 2.2rem; }
+.admin-page .cal-dow { font-family: var(--font-display); font-stretch: 125%; font-weight: 800; color: var(--orange); }
+.admin-page .cal-grid { gap: 4px; }
+.admin-page .cal-cell { border-radius: 0; background: #1d1d1d; border: 2px solid rgba(255, 255, 255, .12); }
+.admin-page .cal-cell:hover { border-color: var(--white); }
+.admin-page .cal-cell.today { background: #1d1d1d; border-color: var(--orange); box-shadow: inset 0 4px 0 var(--orange); }
+.admin-page .cal-cell.sel { outline: 3px solid var(--orange); outline-offset: -3px; }
+.admin-page .cal-num span:first-child { font-family: var(--font-display); font-weight: 900; font-stretch: 75%; font-size: 1.15rem; color: #fff; }
+.admin-page .cal-cell.today .cal-num span:first-child { color: var(--orange); }
+.admin-page .cal-chip { font-weight: 700; box-shadow: 2px 2px 0 var(--ink); }
+.admin-page .cal-chip.qt { background: #e9e6e1; }
+.admin-page .cal-chip.both { background: repeating-linear-gradient(135deg, var(--orange) 0 6px, #e9e6e1 6px 12px); }
+.admin-page .cal-chip.weekly { border-left: 4px solid var(--ink); }
+.admin-page .cal-more { color: var(--orange); font-weight: 700; }
+.admin-page .cal-form { border-radius: 0; border: 3px solid var(--white); background: #1d1d1d; box-shadow: 6px 6px 0 var(--orange); }
+.admin-page .cal-form label { color: var(--grey-dark); font-family: var(--font-display); font-stretch: 125%; font-weight: 800; font-size: .68rem; }
+.admin-page .cal-up { border-radius: 0; background: #1d1d1d; border-left: 4px solid var(--orange); }
+.admin-page .cal-up:hover { background: #262626; }
+.admin-page .cal-up b { color: var(--orange); font-weight: 800; }
+.cal-weekly { font-style: normal; font-family: var(--font-display); font-stretch: 125%; font-weight: 800; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; background: var(--orange); color: var(--ink); padding: .1rem .4rem; }
+.cal-repeat { display: grid; gap: .5rem; padding: .8rem; border: 2px dashed rgba(255, 138, 85, .7); }
+.cal-repeat[hidden], .cal-until[hidden] { display: none !important; }
+.admin-page .cal-form .cal-check, .cal-form .cal-check { display: flex; align-items: center; gap: .6rem; text-transform: none; letter-spacing: 0; font-family: var(--font-sans); font-stretch: 100%; font-weight: 600; font-size: .95rem; color: #fff; cursor: pointer; }
+.cal-check input { width: 1.2rem !important; height: 1.2rem; accent-color: var(--orange); }
+.cal-until { max-width: 16rem; }
+.cal-hint { margin: 0; font-size: .85rem; color: var(--grey-dark); }
+
+/* customers */
+.admin-page .crm-card { border-radius: 0; border: 2px solid rgba(255, 255, 255, .3); background: var(--ink); }
+.admin-page .crm-card[open] { border-color: var(--white); box-shadow: 6px 6px 0 var(--orange); }
+.admin-page .crm-name { font-family: var(--font-display); font-weight: 900; font-stretch: 75%; text-transform: uppercase; font-size: 1.35rem; }
+.admin-page .crm-badge { border-radius: 0; font-family: var(--font-display); font-stretch: 125%; font-weight: 800; transform: rotate(-2deg); }
+.admin-page .crm-badge.s-new { background: var(--orange); color: var(--ink); }
+.admin-page .crm-timeline { border-left: 3px solid var(--orange); }
+.admin-page .crm-item { border-radius: 0; background: #1d1d1d; }
+.admin-page .crm-time { color: var(--orange); }
+@media (max-width: 720px) { .admin-page .cal-title { font-size: 1.6rem; } .admin-page .card { box-shadow: 5px 5px 0 var(--orange); } .admin-page #loginBox { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .admin-page .admin-tab.active, .admin-page .crm-badge, .admin-page > header .logo-link span { transform: none; } }

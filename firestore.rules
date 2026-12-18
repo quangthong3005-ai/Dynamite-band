@@ -134,7 +134,8 @@ service cloud.firestore {
         && (!('link' in request.resource.data) || request.resource.data.link.size() <= 300)
         && (!('with' in request.resource.data) || request.resource.data.with.size() <= 80)
         && (!('scope' in request.resource.data) || request.resource.data.scope in ['band', 'qt', 'both'])
-        && (!('kind' in request.resource.data) || request.resource.data.kind in ['band', 'collab', 'solo', 'session']);
+        && (!('kind' in request.resource.data) || request.resource.data.kind in ['band', 'collab', 'solo', 'session'])
+        && (!('seriesId' in request.resource.data) || (request.resource.data.seriesId is string && request.resource.data.seriesId.size() <= 40));
       allow delete: if isAdmin();
     }
   }

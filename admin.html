@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="theme-flyer">
+<body class="theme-flyer admin-page">
   <header class="border-b border-white/10 px-5 py-4 flex items-center justify-between">
     <a href="index.html" class="logo-link flex items-center gap-3" aria-label="Dynamites Band home"><img class="logo-img" src="/images/logo-wordmark.png" alt="Dynamites Band"><span class="text-stone-500 text-base">admin</span></a>
     <button id="signOut" class="btn btn-ghost btn-small" type="button" hidden>Sign out</button>
@@ -47,7 +47,7 @@
 
     <section id="tab-schedule" class="card p-6" hidden>
       <h2 class="font-display text-2xl text-white mb-1">Show calendar</h2>
-      <p class="text-stone-500 text-sm mb-4">Click a day to add a show, or click a show to edit it. The next 7 days appear on the home page, updated live.</p>
+      <p class="text-stone-500 text-sm mb-4">Click a day to add a show, or click a show to edit it. Tick "Repeat every week" for a fixed weekly gig. Upcoming shows appear on the home page, updated live.</p>
       <div class="cal-bar">
         <button id="calPrev" class="btn btn-ghost btn-small" type="button" aria-label="Previous month">&larr;</button>
         <h3 id="calTitle" class="cal-title"></h3>
@@ -62,6 +62,15 @@
         <label>City<input id="shCity" class="admin-input" maxlength="60"></label>
         <label>Start time<input id="shStart" class="admin-input" type="time"></label>
         <label>End time<input id="shEnd" class="admin-input" type="time"></label>
+        <div class="full cal-repeat" id="shRepeatBox">
+          <label class="cal-check"><input type="checkbox" id="shRepeat"> Repeat every week</label>
+          <label class="cal-until" id="shUntilWrap" hidden>Until<input id="shUntil" class="admin-input" type="date"></label>
+          <p id="shRepeatInfo" class="cal-hint" aria-live="polite"></p>
+        </div>
+        <div class="full cal-repeat" id="shSeriesBox" hidden>
+          <label class="cal-check"><input type="checkbox" id="shSeriesAll" checked> Also apply to the later shows in this weekly series</label>
+          <p id="shSeriesInfo" class="cal-hint"></p>
+        </div>
         <label class="full">Venue<input id="shVenue" class="admin-input" maxlength="120"></label>
         <label>Show on<select id="shScope" class="admin-input"><option value="band">Band site</option><option value="qt">My portfolio</option><option value="both">Both</option></select></label>
         <label>Type<select id="shKind" class="admin-input"><option value="band">Band show</option><option value="collab">Collab</option><option value="solo">Solo</option><option value="session">Session</option></select></label>
