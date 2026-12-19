@@ -10,7 +10,18 @@ let currentChat = null
 let unsubChats = null
 let unsubMsgs = null
 
-$('signIn').addEventListener('click', () => signInWithPopup(auth, new GoogleAuthProvider()).catch(() => {}))
+$('signIn').addEventListener('click', () => {
+  $('loginMsg').textContent = ''
+  signInWithPopup(auth, new GoogleAuthProvider()).catch((err) => {
+    const code = (err && err.code) || ''
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return
+    $('loginMsg').textContent = code === 'auth/unauthorized-domain'
+      ? 'Sign-in is not enabled on ' + location.hostname + ' yet. Add this domain in Firebase: Authentication > Settings > Authorized domains.'
+      : code === 'auth/popup-blocked'
+        ? 'The browser blocked the sign-in window. Allow pop-ups for this site and try again.'
+        : 'Could not sign in (' + (code || 'unknown error') + ').'
+  })
+})
 $('signOut').addEventListener('click', () => signOut(auth))
 
 let unsubPhotos = null
