@@ -46,8 +46,22 @@
     </div>
 
     <section id="tab-schedule" class="card p-6" hidden>
-      <h2 class="font-display text-2xl text-white mb-1">Show calendar</h2>
-      <p class="text-stone-500 text-sm mb-4">Click a day to add a show, or click a show to edit it. Tick "Repeat every week" for a fixed weekly gig. Upcoming shows appear on the home page, updated live.</p>
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-1">
+        <h2 class="font-display text-2xl text-white">Show calendar</h2>
+        <div class="flex gap-2 flex-wrap">
+          <button id="mgOpen" class="btn btn-solid btn-small" type="button" aria-expanded="false" aria-controls="mgPanel">Edit schedule</button>
+          <button id="mgAdd" class="btn btn-ghost btn-small" type="button">+ Add show</button>
+        </div>
+      </div>
+      <p class="text-stone-500 text-sm mb-4">Click "Edit schedule" to see every show in a list and edit, delete or add. You can also click a day on the calendar to add a show, or a show to edit it. Tick "Repeat every week" for a fixed weekly gig. Shows in the next 7 days appear on the home page, updated live.</p>
+      <div id="mgPanel" class="mg-panel" hidden>
+        <div class="mg-bar">
+          <input id="mgSearch" class="admin-input" type="search" placeholder="Search title, venue or city" aria-label="Search shows">
+          <label class="cal-check mg-past"><input type="checkbox" id="mgPast"> Show past shows (last 90 days)</label>
+          <span id="mgCount" class="cal-hint" aria-live="polite"></span>
+        </div>
+        <div id="mgList" class="mg-list"></div>
+      </div>
       <div class="cal-bar">
         <button id="calPrev" class="btn btn-ghost btn-small" type="button" aria-label="Previous month">&larr;</button>
         <h3 id="calTitle" class="cal-title"></h3>
@@ -84,8 +98,6 @@
           <span id="shMsg" class="text-sm text-accent" aria-live="polite"></span>
         </div>
       </form>
-      <h3 class="font-display text-xl text-white mt-6">Upcoming shows</h3>
-      <div id="calUpcoming" class="cal-upcoming"></div>
     </section>
 
     <section id="tab-customers" class="card p-6" hidden>
