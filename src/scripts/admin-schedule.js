@@ -1,5 +1,5 @@
 import { db } from './firebase.js'
-import { collection, query, where, onSnapshot, doc, setDoc, addDoc, deleteDoc, getDocs, writeBatch, serverTimestamp } from 'firebase/firestore'
+import { collection, query, where, onSnapshot, doc, setDoc, addDoc, deleteDoc, getDocs, writeBatch, serverTimestamp, deleteField } from 'firebase/firestore'
 
 const $ = (id) => document.getElementById(id)
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -17,6 +17,7 @@ let signedIn = false
 let editingId = null
 let selected = ''
 let editing = null // the show as it was when the form opened
+let laterInSeries = 0
 
 // Weekly series: each week is its own show document, linked by the same seriesId.
 // The public site needs no change, because it already lists shows by date.
@@ -178,17 +179,20 @@ function openForm(s) {
   $('shNote').value = s.note || ''; $('shLink').value = s.link || ''
   $('shScope').value = s.scope || 'band'; $('shKind').value = s.kind || 'band'; $('shWith').value = s.with || ''
   editing = editingId ? { ...s } : null
-  $('shRepeat').checked = false
+  // a show in a weekly series opens with "Repeat every week" ticked; untick it to stop the series
+  laterInSeries = 0
+  $('shRepeat').checked = !!s.seriesId
   $('shUntil').value = s.date ? plusWeeks(s.date, 8) : ''
   $('shUntilWrap').hidden = true
   $('shRepeatInfo').textContent = ''
-  $('shRepeatBox').hidden = !!s.seriesId
+  $('shRepeatBox').hidden = false
   $('shSeriesBox').hidden = !s.seriesId
   $('shSeriesAll').checked = true
   $('shSeriesInfo').textContent = ''
   if (s.seriesId) {
     seriesDocs(s.seriesId).then((list) => {
       const later = list.filter((x) => x.date > s.date).length
+      laterInSeries = later
       $('shSeriesInfo').textContent = later ? later + ' later show' + (later > 1 ? 's' : '') + ' in this series.' : 'This is the last show in the series.'
     }).catch(() => {})
   }
@@ -205,6 +209,12 @@ function closeForm() { $('calForm').hidden = true; editingId = null; editing = n
 
 function repeatInfo() {
   const on = $('shRepeat').checked
+  if (editing && editing.seriesId) {
+    $('shUntilWrap').hidden = true
+    $('shSeriesBox').hidden = !on
+    $('shRepeatInfo').textContent = on ? '' : 'Repeat is off. When you save, this becomes a single show and ' + (laterInSeries ? 'the ' + laterInSeries + ' later show' + (laterInSeries === 1 ? '' : 's') : 'the later shows') + ' in this series will be deleted. Earlier shows stay.'
+    return
+  }
   $('shUntilWrap').hidden = !on
   if (!on) { $('shRepeatInfo').textContent = ''; return }
   const n = weeklyDates($('shDate').value, $('shUntil').value).length
@@ -226,7 +236,15 @@ $('calForm').addEventListener('submit', async (e) => {
   const btn = $('shSave'); btn.disabled = true
   try {
     let msg = 'Saved. The website is updated.'
-    if (editing && editing.seriesId && $('shSeriesAll').checked) {
+    if (editing && editing.seriesId && !$('shRepeat').checked) {
+      // stop repeating: keep this show as a single one, delete the later weeks
+      const later = (await seriesDocs(editing.seriesId)).filter((x) => x.date > editing.date)
+      const batch = writeBatch(db)
+      batch.set(doc(db, 'shows', editingId), { ...data, seriesId: deleteField() }, { merge: true })
+      later.forEach((x) => batch.delete(doc(db, 'shows', x.id)))
+      await batch.commit()
+      msg = 'Saved. Weekly repeat is off: deleted ' + later.length + ' later show' + (later.length === 1 ? '' : 's') + '.'
+    } else if (editing && editing.seriesId && $('shSeriesAll').checked) {
       // change this show and every later one in the series; each keeps its own date
       const { date, ...rest } = data
       const later = (await seriesDocs(editing.seriesId)).filter((x) => x.date > editing.date)
@@ -235,7 +253,7 @@ $('calForm').addEventListener('submit', async (e) => {
       later.forEach((x) => batch.set(doc(db, 'shows', x.id), rest, { merge: true }))
       await batch.commit()
       msg = 'Saved this show and ' + later.length + ' later show' + (later.length === 1 ? '' : 's') + ' in the series.'
-    } else if ($('shRepeat').checked) {
+    } else if ($('shRepeat').checked && !(editing && editing.seriesId)) {
       const dates = weeklyDates(data.date, $('shUntil').value)
       if (!dates.length) { $('shRepeatInfo').textContent = 'Pick an end date at least one week after the show date.'; return }
       // skip weeks that already have a show with the same title, so nothing is doubled
