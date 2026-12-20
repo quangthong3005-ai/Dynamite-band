@@ -219,7 +219,7 @@ function repeatInfo() {
   if (!on) { $('shRepeatInfo').textContent = ''; return }
   const n = weeklyDates($('shDate').value, $('shUntil').value).length
   $('shRepeatInfo').textContent = n
-    ? 'Adds ' + n + ' more show' + (n > 1 ? 's' : '') + ', same day and time each week, until ' + $('shUntil').value + '. Max ' + MAX_WEEKS + ' weeks.'
+    ? 'Adds up to ' + n + ' more show' + (n > 1 ? 's' : '') + ', same day and time each week, until ' + $('shUntil').value + '. Weeks that already have a show are skipped, and nothing before this date changes. Max ' + MAX_WEEKS + ' weeks.'
     : 'Pick an end date at least one week after the show date.'
 }
 $('shRepeat').addEventListener('change', () => { if (!$('shUntil').value && $('shDate').value) $('shUntil').value = plusWeeks($('shDate').value, 8); repeatInfo() })
@@ -256,9 +256,9 @@ $('calForm').addEventListener('submit', async (e) => {
     } else if ($('shRepeat').checked && !(editing && editing.seriesId)) {
       const dates = weeklyDates(data.date, $('shUntil').value)
       if (!dates.length) { $('shRepeatInfo').textContent = 'Pick an end date at least one week after the show date.'; return }
-      // skip weeks that already have a show with the same title, so nothing is doubled
+      // only add weeks after this date, and skip any week that already has a show booked, so nothing already planned is touched
       const snap = await getDocs(query(collection(db, 'shows'), where('date', '>=', dates[0]), where('date', '<=', dates[dates.length - 1])))
-      const taken = new Set(snap.docs.map((d) => d.data()).filter((x) => (x.title || '').trim().toLowerCase() === data.title.toLowerCase()).map((x) => x.date))
+      const taken = new Set(snap.docs.filter((d) => d.id !== editingId).map((d) => d.data().date))
       const first = editingId ? doc(db, 'shows', editingId) : doc(collection(db, 'shows'))
       const seriesId = first.id
       const batch = writeBatch(db)
@@ -266,7 +266,8 @@ $('calForm').addEventListener('submit', async (e) => {
       const todo = dates.filter((k) => !taken.has(k))
       todo.forEach((k) => batch.set(doc(collection(db, 'shows')), { ...data, date: k, seriesId, createdAt: serverTimestamp() }))
       await batch.commit()
-      msg = 'Saved. Added ' + todo.length + ' weekly show' + (todo.length === 1 ? '' : 's') + (taken.size ? ' (skipped ' + taken.size + ' week' + (taken.size === 1 ? '' : 's') + ' that already had it)' : '') + '.'
+      const skipped = dates.filter((k) => taken.has(k))
+      msg = 'Saved. Added ' + todo.length + ' weekly show' + (todo.length === 1 ? '' : 's') + (skipped.length ? '. Skipped ' + skipped.map((k) => parse(k).getDate() + '/' + (parse(k).getMonth() + 1)).join(', ') + ' because ' + (skipped.length === 1 ? 'that day already has' : 'those days already have') + ' a show' : '') + '.'
     } else if (editingId) await setDoc(doc(db, 'shows', editingId), data, { merge: true })
     else await addDoc(collection(db, 'shows'), { ...data, createdAt: serverTimestamp() })
     const d = parse(data.date)
