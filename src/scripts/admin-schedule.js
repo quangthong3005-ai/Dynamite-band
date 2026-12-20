@@ -44,7 +44,7 @@ window.addEventListener('admin-state', (e) => {
   if (unsub) { unsub(); unsub = null }
   if (unsubUp) { unsubUp(); unsubUp = null }
   $('calLive').classList.remove('on')
-  if (signedIn) subscribe(); else draw()
+  if (signedIn) subscribe(); else { allShows = []; confirming = null; draw(); drawList() }
 })
 
 // grid starts on the Monday on or before the 1st and covers 6 weeks
@@ -56,22 +56,93 @@ function subscribe() {
   unsub = onSnapshot(query(collection(db, 'shows'), where('date', '>=', key(start)), where('date', '<=', key(end))),
     (snap) => { shows = snap.docs.map((d) => ({ id: d.id, ...d.data() })); $('calLive').classList.add('on'); draw() },
     () => { $('calLive').classList.remove('on') })
-  // upcoming list (next 60 days from today); one listener only
+  // list for "Edit schedule": 90 days back to one year ahead; one listener only
   if (unsubUp) return
-  const t = new Date(); const t2 = new Date(); t2.setDate(t2.getDate() + 60)
+  const t = new Date(); t.setDate(t.getDate() - 90); const t2 = new Date(); t2.setDate(t2.getDate() + 365)
   unsubUp = onSnapshot(query(collection(db, 'shows'), where('date', '>=', key(t)), where('date', '<=', key(t2))), (snap) => {
-    const list = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.date + (a.start || '')).localeCompare(b.date + (b.start || '')))
-    const box = $('calUpcoming'); box.innerHTML = ''
-    if (!list.length) box.append(el('p', 'text-stone-400 text-sm', 'No shows in the next 60 days.'))
-    list.forEach((s) => {
-      const d = parse(s.date)
-      const b = el('button', 'cal-up'); b.type = 'button'
-      b.append(el('b', '', DOW[(d.getDay() + 6) % 7] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0, 3) + (s.start ? ' · ' + s.start : '')), el('span', '', s.title + (s.venue ? ' – ' + s.venue : '')), ...(s.seriesId ? [el('i', 'cal-weekly', 'Weekly')] : []))
-      b.addEventListener('click', () => { view = new Date(d.getFullYear(), d.getMonth(), 1); subscribe(); openForm(s) })
-      box.append(b)
-    })
+    allShows = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+    drawList()
+  }, () => { $('mgCount').textContent = 'Could not load the shows.' })
+}
+
+// ---------- Edit schedule: every show in one list, with edit, delete and add ----------
+let allShows = []
+let confirming = null // id of the row showing its delete choices
+const SCOPE = { band: 'Band site', qt: 'My portfolio', both: 'Both sites' }
+function drawList() {
+  const box = $('mgList'); if (!box) return
+  box.innerHTML = ''
+  const today = key(new Date())
+  const q = $('mgSearch').value.trim().toLowerCase()
+  const list = allShows
+    .filter((s) => $('mgPast').checked || s.date >= today)
+    .filter((s) => !q || [s.title, s.venue, s.city, s.with].some((v) => (v || '').toLowerCase().includes(q)))
+    .sort((a, b) => (a.date + (a.start || '')).localeCompare(b.date + (b.start || '')))
+  $('mgCount').textContent = list.length + ' show' + (list.length === 1 ? '' : 's')
+  if (!list.length) { box.append(el('p', 'cal-hint', q ? 'No show matches that search.' : 'No upcoming shows yet. Click "+ Add show" to add one.')); return }
+  let month = ''
+  list.forEach((s) => {
+    const d = parse(s.date)
+    const m = MONTHS[d.getMonth()] + ' ' + d.getFullYear()
+    if (m !== month) { month = m; box.append(el('h4', 'mg-month', m)) }
+    const row = el('div', 'mg-row' + (s.date < today ? ' past' : ''))
+    const date = el('div', 'mg-date')
+    date.append(el('b', '', String(d.getDate())), el('small', '', DOW[(d.getDay() + 6) % 7]))
+    const main = el('div', 'mg-main')
+    main.append(el('span', 'mg-title', s.title || '(no title)'))
+    const meta = [s.start ? s.start + (s.end ? '–' + s.end : '') : 'All day', s.venue, s.city].filter(Boolean).join(' · ')
+    main.append(el('span', 'mg-meta', meta))
+    const tags = el('div', 'mg-tags')
+    if (s.seriesId) tags.append(el('i', 'cal-weekly', 'Weekly'))
+    tags.append(el('i', 'mg-scope', SCOPE[s.scope] || 'Band site'))
+    main.append(tags)
+    const acts = el('div', 'mg-acts')
+    if (confirming === s.id) {
+      acts.append(el('span', 'mg-ask', s.seriesId ? 'Delete which?' : 'Delete this show?'))
+      const later = s.seriesId ? allShows.filter((x) => x.seriesId === s.seriesId && x.date > s.date).length : 0
+      const one = el('button', 'btn btn-solid btn-small', s.seriesId ? 'Only this one' : 'Delete'); one.type = 'button'
+      one.addEventListener('click', () => removeShows(s, false))
+      acts.append(one)
+      if (s.seriesId && later) {
+        const all = el('button', 'btn btn-solid btn-small', 'This + ' + later + ' later'); all.type = 'button'
+        all.addEventListener('click', () => removeShows(s, true))
+        acts.append(all)
+      }
+      const no = el('button', 'btn btn-ghost btn-small', 'Cancel'); no.type = 'button'
+      no.addEventListener('click', () => { confirming = null; drawList() })
+      acts.append(no)
+    } else {
+      const edit = el('button', 'btn btn-ghost btn-small', 'Edit'); edit.type = 'button'
+      edit.addEventListener('click', () => { view = new Date(d.getFullYear(), d.getMonth(), 1); subscribe(); openForm(s) })
+      const del = el('button', 'btn btn-ghost btn-small mg-del', 'Delete'); del.type = 'button'
+      del.addEventListener('click', () => { confirming = s.id; drawList() })
+      acts.append(edit, del)
+    }
+    row.append(date, main, acts)
+    box.append(row)
   })
 }
+async function removeShows(s, withLater) {
+  try {
+    const batch = writeBatch(db)
+    batch.delete(doc(db, 'shows', s.id))
+    if (withLater && s.seriesId) (await seriesDocs(s.seriesId)).filter((x) => x.date > s.date).forEach((x) => batch.delete(doc(db, 'shows', x.id)))
+    await batch.commit()
+    confirming = null
+    if (editingId === s.id) closeForm()
+    $('mgCount').textContent = 'Deleted.'
+  } catch { $('mgCount').textContent = 'Could not delete. Try again.' }
+}
+function toggleList(open) {
+  $('mgPanel').hidden = !open
+  $('mgOpen').setAttribute('aria-expanded', String(open))
+  $('mgOpen').textContent = open ? 'Hide list' : 'Edit schedule'
+  if (open) { drawList(); $('mgPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' }) }
+}
+$('mgOpen').addEventListener('click', () => toggleList($('mgPanel').hidden))
+$('mgAdd').addEventListener('click', () => openForm({ date: key(new Date()) }))
+$('mgSearch').addEventListener('input', drawList)
+$('mgPast').addEventListener('change', drawList)
 
 function draw() {
   $('calTitle').textContent = MONTHS[view.getMonth()] + ' ' + view.getFullYear()
@@ -129,7 +200,8 @@ function openForm(s) {
   $('calForm').scrollIntoView({ behavior: 'smooth', block: 'nearest' })
   $('shTitle').focus()
 }
-function closeForm() { $('calForm').hidden = true; editingId = null; editing = null; selected = ''; draw() }
+const backToList = () => { if (!$('mgPanel').hidden) $('mgPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' }) }
+function closeForm() { $('calForm').hidden = true; editingId = null; editing = null; selected = ''; draw(); backToList() }
 
 function repeatInfo() {
   const on = $('shRepeat').checked
@@ -182,7 +254,7 @@ $('calForm').addEventListener('submit', async (e) => {
     const d = parse(data.date)
     if (d.getMonth() !== view.getMonth() || d.getFullYear() !== view.getFullYear()) { view = new Date(d.getFullYear(), d.getMonth(), 1); subscribe() }
     $('shMsg').textContent = msg
-    editingId = null; editing = null; $('calForm').hidden = true; selected = ''; draw()
+    editingId = null; editing = null; $('calForm').hidden = true; selected = ''; draw(); backToList()
   } catch { $('shMsg').textContent = 'Could not save. Check that the Firestore rules are published.' } finally { btn.disabled = false }
 })
 $('shDelete').addEventListener('click', async () => {
